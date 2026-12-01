@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raisul Islam Rasel</title>
+<meta name="description" content="Md Raisul Islam Rasel — Full-stack developer (React, Node.js, Express.js, SQL).">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, clean, professional — lots of white space, nothing loud.
+IDEA: a neat personal page, like a well-set résumé on screen.
+PICTURE: a large name with an initials monogram; content does the talking.
+COLOUR and TYPE: white / near-black, grey text, one standard blue accent; Inter only.
+LAYOUT: one centred column, simple sections separated by thin lines.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);
+--soft:light-dark(#f6f7f9,#171a21);
+--ink:light-dark(#111827,#f3f4f6);
+--mute:light-dark(#6b7280,#9ca3af);
+--line:light-dark(#e5e7eb,#262a33);
+--blue:light-dark(#2563eb,#60a5fa);
+--blueSoft:light-dark(#eff6ff,#172238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,20px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
+.logo{text-decoration:none;margin-inline-end:auto;display:inline-flex;align-items:center;gap:10px}
+.mark{width:38px;height:38px;flex:none;filter:drop-shadow(0 6px 14px rgba(37,99,235,.35))}
+.word{font-weight:800;font-size:19px;letter-spacing:.12em;line-height:1}
+.word b{font-weight:800;background:linear-gradient(135deg,#2563eb,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{width:clamp(150px,17vw,190px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--bg);box-shadow:0 0 0 1px var(--line),0 20px 50px -20px rgba(17,24,39,.35)}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--soft)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:.15s}
+.btn svg{width:18px;height:18px}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{filter:brightness(1.08)}
+.ghost{border-color:var(--line);color:var(--ink)}
+.ghost:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(48px,7vw,88px)}
+.mono{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--blueSoft);color:var(--blue);font-weight:700;font-size:28px;margin-bottom:28px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.hero h1{font-size:clamp(36px,6vw,56px);font-weight:700;letter-spacing:-.025em}
+.hero .role{font-size:clamp(18px,2.2vw,21px);color:var(--blue);font-weight:600;margin:12px 0 18px}
+.hero p{color:var(--mute);max-width:60ch;margin:0 0 30px;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.social{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:15px}
+.social a{color:var(--mute);text-decoration:none}
+.social a:hover{color:var(--blue)}
+
+section.s{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
+.s h2{font-size:clamp(26px,3.4vw,32px);font-weight:700;letter-spacing:-.015em;margin-bottom:32px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 14px;color:var(--mute)}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}
+.facts b{font-weight:600;text-align:end}
+
+/* skills */
+.skills{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:baseline}
+.row h3{font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+
+/* experience */
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding-bottom:28px}
+.job+.job{padding-top:28px;border-top:1px solid var(--line)}
+.when{font-size:14px;color:var(--mute)}
+.job h3{font-size:18px;font-weight:600}
+.org{color:var(--blue);font-size:15px;margin:4px 0 10px;font-weight:500}
+ul{margin:0;padding-inline-start:18px;color:var(--mute)}
+li{margin:5px 0}
+
+/* projects */
+.proj{display:grid;gap:18px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:26px;transition:.2s}
+.pc:hover{border-color:var(--blue);box-shadow:0 8px 28px -12px rgba(37,99,235,.25)}
+.pc .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.pc h3{font-size:19px;font-weight:600}
+.pc .kind{font-size:13px;color:var(--mute)}
+.pc ul{margin:10px 0 16px}
+.pc .gh{display:inline-block;margin-top:14px;color:var(--blue);font-weight:600;font-size:15px;text-decoration:none}
+.pc .gh:hover{text-decoration:underline}
+
+/* education */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--soft);border-radius:14px;padding:24px}
+.card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card p+p{margin-top:10px}
+.str{display:grid;gap:12px}
+.str b{display:block;font-weight:600;font-size:15px}
+.str span{color:var(--mute);font-size:14.5px}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--mute);max-width:46ch;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+.lines{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:15px;color:var(--mute)}
+.lines a{text-decoration:none}.lines a:hover{color:var(--blue)}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:28px 0;border-top:1px solid var(--line)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:720px){
+ .links{display:none}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .photo{width:130px}
+ .about,.edu{grid-template-columns:minmax(0,1fr)}
+ .row,.job{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="MRIR — home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+          <linearGradient id="lh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="url(#lg)"/>
+        <rect width="64" height="64" rx="18" fill="url(#lh)"/>
+        <path d="M15 46V19l17 17 17-17v27" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="word">MR<b>IR</b></span>
+    </a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn primary js-cv" href="Md_Raisul_Islam_Rasel_CV.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>CV
+    </a>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <img class="photo" src="photo.jpg" alt="Md Raisul Islam Rasel" width="190" height="190">
+    <div>
+    <h1>Md Raisul Islam Rasel</h1>
+    <div class="role">Full-Stack Developer</div>
+    <p>I build MVP-stage products end to end — React frontends, Express.js REST APIs, relational databases, JWT authentication, AI integrations and cloud deployment.</p>
+    <div class="cta">
+      <a class="btn primary js-cv" href="Md_Raisul_Islam_Rasel_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download CV
+      </a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/Raisul3">GitHub</a>
+      <a href="https://linkedin.com/in/md-raisul-islam-rasel">LinkedIn</a>
+      <a href="mailto:ranamdrasel408@gmail.com">ranamdrasel408@gmail.com</a>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section class="s fade" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about">
+      <div>
+        <p>I'm a full-stack developer and final-year CSE student at Dhaka International University, graduating in 2026.</p>
+        <p>I co-founded a digital agency delivering Meta Ads setup, Facebook Page auto-reply workflows and WhatsApp Business integrations for SME clients.</p>
+        <p>I'm self-driven, comfortable working remotely with minimal oversight, and available to start immediately.</p>
+      </div>
+      <div class="facts">
+        <div><span>Location</span><b>Dhaka, Bangladesh</b></div>
+        <div><span>Degree</span><b>B.Sc. CSE, DIU</b></div>
+        <div><span>CGPA</span><b>3.27</b></div>
+        <div><span>Languages</span><b>English, Bengali</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s fade" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillList"></div>
+  </div>
+</section>
+
+<section class="s fade" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Jan 2025 – Aug 2025</div>
+      <div>
+        <h3>Co-Founder &amp; Digital Solutions Specialist</h3>
+        <div class="org">Zubital Digital Marketing Agency · Dhaka</div>
+        <ul>
+          <li>Co-founded a digital agency delivering web development, technical copywriting and Meta Ads setup for SME clients.</li>
+          <li>Ran market research and built digital strategies to strengthen clients' online presence.</li>
+          <li>Delivered customised social media automation and operational solutions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Freelance</div>
+      <div>
+        <h3>Digital Business Automation Solutions</h3>
+        <div class="org">Independent</div>
+        <ul>
+          <li>Built Facebook Page auto-reply workflows that significantly reduced customer response times.</li>
+          <li>Created one-page promotional websites and digital product catalogs for local small businesses.</li>
+          <li>Configured lead-generation bots and WhatsApp Business integrations to streamline client onboarding.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s fade" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="proj" id="projList"></div>
+  </div>
+</section>
+
+<section class="s fade" id="education">
+  <div class="wrap">
+    <h2>Education &amp; strengths</h2>
+    <div class="edu">
+      <div class="card">
+        <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+        <p>Dhaka International University (DIU) · Graduation 2026 · CGPA 3.27</p>
+        <p>Coursework: Operating Systems &amp; Compiler Design, Database Management Systems, Computer Networks &amp; Digital Security.</p>
+      </div>
+      <div class="card str">
+        <div><b>Independent worker</b><span>Runs client work and personal products with minimal oversight.</span></div>
+        <div><b>Fast learner</b><span>Quickly adopts new tools such as Prisma and Supabase.</span></div>
+        <div><b>Problem solver</b><span>Strong debugging skills from full-stack work.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s contact fade" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>Open to full-stack and frontend roles, remote or in Dhaka.</p>
+    <div class="cta">
+      <a class="btn primary js-cv" href="Md_Raisul_Islam_Rasel_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download CV
+      </a>
+      <a class="btn ghost" href="mailto:ranamdrasel408@gmail.com">Send an email</a>
+    </div>
+    <div class="lines">
+      <a href="mailto:ranamdrasel408@gmail.com">ranamdrasel408@gmail.com</a>
+      <a href="tel:+8801887310004">+880 1887 310004</a>
+      <a href="https://linkedin.com/in/md-raisul-islam-rasel">LinkedIn</a>
+      <a href="https://github.com/Raisul3">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Md Raisul Islam Rasel</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=l=>`<div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+
+const skills=[
+ ['Frontend',['React','JavaScript','Tailwind CSS','Context API','HTML5','CSS3','Vite']],
+ ['Backend',['Node.js','Express.js','REST APIs','Clean Architecture']],
+ ['Database',['PostgreSQL','MySQL','SQL','Prisma ORM','Supabase']],
+ ['Auth',['JWT','Email verification','Protected routes','Google OAuth (concepts)']],
+ ['AI',['OpenAI API','Claude API','Gemini API']],
+ ['Tools',['Git','GitHub','Render','Linux','VS Code']],
+ ['Automation',['Meta Ads setup','Facebook auto-reply','WhatsApp Business']]
+];
+document.getElementById('skillList').innerHTML=skills.map(([t,l])=>`<div class="row"><h3>${esc(t)}</h3>${chips(l)}</div>`).join('');
+
+const projects=[
+ {name:'Proactive Life Management Platform',kind:'Full-stack SaaS',link:'https://github.com/Raisul3/proactive',
+  pts:['Life-management platform with dashboards, career planning and travel modules.','Secure authentication with JWT and email verification.','AI virtual assistant that switches between OpenAI, Claude and Gemini.','Prisma ORM schemas; backend deployed to Render.'],
+  tech:['React','Node.js','Express','Prisma','PostgreSQL','Supabase']},
+ {name:'Dokandar Mama',kind:'Mobile app concept',
+  pts:['Retail virtual assistant to automate local shopkeeping.','Inventory tracking, daily sales and billing.','Customer credit (Baki) ledger and dead-stock monitoring.'],
+  tech:['Flutter','Dart']},
+ {name:'E-Recomart',kind:'E-commerce website',
+  pts:['Responsive store with product catalog and dynamic cart.','MySQL database for inventory and user subscriptions.'],
+  tech:['JavaScript','HTML/CSS','MySQL']}
+];
+document.getElementById('projList').innerHTML=projects.map(p=>`<article class="pc"><div class="top"><h3>${esc(p.name)}</h3><span class="kind">${esc(p.kind)}</span></div><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${chips(p.tech)}${p.link?`<a class="gh" href="${esc(p.link)}">View on GitHub →</a>`:''}</article>`).join('');
+
+/* fade-in on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),3200)};
+
+/* Inside Claude the download goes through the platform; on a normal host the plain <a download> link works. */
+let dl=null;
+if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
+const FILE='Md_Raisul_Islam_Rasel_CV.pdf';
+document.querySelectorAll('.js-cv').forEach(a=>a.addEventListener('click',async e=>{
+  if(!dl)return;
+  e.preventDefault();
+  try{
+    const r=await fetch(FILE);if(!r.ok)throw new Error('fetch');
+    await dl.save({filename:FILE,data:await r.blob()});
+    say('CV downloaded');
+  }catch(err){
+    if(err&&err.code==='declined')return;
+    if(err&&err.code==='host_unavailable'){say('Open this page in a browser to save the CV.');return}
+    say('Could not download the CV. Please try again.');
+  }
+}));
+}
+</script>
+</body>
+</html>
